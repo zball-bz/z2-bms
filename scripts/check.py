@@ -1,0 +1,72 @@
+#!/usr/bin/env python3
+"""Build and replay the public TR0 entry point; audit the actual theorem types."""
+
+import argparse
+from pathlib import Path
+import re
+import subprocess
+
+ROOT = Path(__file__).resolve().parents[1]
+THEOREMS = """
+Z2BMS.Matrix.expose
+Z2BMS.Matrix.rank_eq_iSup_succ
+Z2BMS.Matrix.fork_all
+TR0.Five.path
+TR0.Five.generated
+TR0.Five.expansion
+TR0.Five.parents
+TR0.Five.cut_raw
+TR0.Five.child_raw
+TR0.Five.strict
+TR0.Five.exact_sup
+TR0.Five.lower_iff
+TR0.Five.between_ca
+TR0.Five.below_sso
+TR0.Five.sso_lt_later
+TR0.Five.cuts_strict
+TR0.Five.cuts_cofinal
+TR0.scheme_iff
+TR0.models_iff
+TR0.full_models
+TR0.ca_of_recursion
+TR0.Glue.solve
+TR0.closure_of_z2
+TR0.z2_models_tr
+TR0.Upper.initial
+TR0.Upper.high_refresh
+""".split()
+ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
+
+
+def run(*args, **kwargs):
+    return subprocess.run(args, cwd=ROOT, check=True, **kwargs)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--quick", action="store_true", help="skip fresh kernel replay")
+    args = parser.parse_args()
+    run("lake", "--wfail", "build")
+    lines = ["import TR0"]
+    for name in THEOREMS:
+        lines.extend([f"#check {name}", f"#print axioms {name}"])
+    result = run("lake", "env", "lean", "--stdin", input="\n".join(lines) + "\n",
+                 encoding="utf8", stdout=subprocess.PIPE)
+    print(result.stdout, end="")
+    for name in THEOREMS:
+        match = re.search(
+            rf"'{re.escape(name)}' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])",
+            result.stdout,
+        )
+        if match is None:
+            raise SystemExit(f"Missing axiom report: {name}")
+        used = set((match.group(1) or "").split(", ")) - {""}
+        if not used <= ALLOWED:
+            raise SystemExit(f"Unexpected axioms for {name}: {sorted(used - ALLOWED)}")
+    if not args.quick:
+        run("lake", "env", "leanchecker", "--fresh", "-v", "TR0")
+    print(f"Checked {len(THEOREMS)} public declarations; fresh replay: {not args.quick}")
+
+
+if __name__ == "__main__":
+    main()

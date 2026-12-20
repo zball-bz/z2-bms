@@ -1,10 +1,12 @@
 import Z2BMS
-import TR0.Geometry.Cut
+import TR0.Geometry.Bracket
+import TR0.Theory.FromZ2
+import TR0.Theory.Singleton
+import TR0.Upper.Frame
 
 /-!
 # Projective transfinite recursion
 
-Entry point for the TR₀ project. Imports the verified five-column cut geometry
-and its ordinal-rank limit characterization (`TR0.Geometry.Cut`). No calibration
-theorem is asserted here.
+The five-column cut and the object theory are independently defined.
+The exact ordinal equality has not yet been established.
 -/

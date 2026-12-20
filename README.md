@@ -3,7 +3,7 @@
 Lean 4 foundations for ordinal analysis of second-order arithmetic via BM4.
 
 目标是把 BM4 的有限组合、对象理论的推导和证明论序数比较分开验证。
-已完成[五列矩阵的任意高度生成和首步共尾性](projects/tr0/geometry.md)。**TR 的理论等式尚未完成。**
+已完成[五列矩阵的任意高度生成和首步共尾性](projects/tr0/geometry.md)。[TR 公理的原生公式与模型解释](projects/tr0/theory.md)也已验证。**TR 的理论等式尚未完成。**
 
 ## 构建
 
@@ -14,10 +14,13 @@ bash scripts/bootstrap.sh  # 读取锁文件，生成上游模块并核对哈希
 lake build          # 后续增量构建
 lake build Z2BMS    # 公共库
 lake build TR0      # 首个子项目及其依赖
+python3 scripts/check.py  # 查看主要定理及公理依赖，在新环境重放 TR0
 ```
 
 共享库入口为 [Z2BMS.lean](Z2BMS.lean)。[TR₀ 子项目](projects/tr0/README.md)
 单向依赖公共库。后续项目不应通过 TR₀ 间接取得基础定义。
+
+审核脚本默认检查 Lean 构建警告、列明的声明和内核重放。只做增量检查时可加 `--quick`；这会略过重放。
 
 ## 证明边界
 

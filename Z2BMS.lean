@@ -1,5 +1,6 @@
 import Z2BMS.Matrix.Expose
 import Z2BMS.Matrix.Rank
+import Z2BMS.Matrix.Transport
 
 /-!
 # Z₂ and BM4
