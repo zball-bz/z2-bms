@@ -8,3 +8,19 @@ name = "Z2BMS"
 [[lean_lib]]
 name = "TR0"
 srcDir = "projects/tr0"
+
+[[require]]
+name = "z2_eq_bm4"
+git = "https://github.com/apgoucher/z2_eq_bm4.git"
+rev = "fd800eccc0d345f9d23dddbe86781d92c0de86b0"
+
+[[require]]
+name = "bms_row_bounds"
+git = "https://github.com/hzyhhzy/proof-theoretic-ordinal-results.git"
+rev = "dc3aa06557e77eb90bf8f961693a00182fc169a3"
+subDir = "bms-bounds"
+
+[[require]]
+name = "small_stegert"
+git = "https://github.com/zball-bz/small-stegert-bms.git"
+rev = "2617ade8c94bde218949f7c6e45c786fcb4002e3"

@@ -3,14 +3,15 @@
 Lean 4 foundations for ordinal analysis of second-order arithmetic via BM4.
 
 目标是把 BM4 的有限组合、对象理论的推导和证明论序数比较分开验证。
-当前提交只有可构建的工程框架，**不包含已完成的 TR 等式证明**。
+已完成[五列矩阵的任意高度生成和首步共尾性](projects/tr0/geometry.md)。**TR 的理论等式尚未完成。**
 
 ## 构建
 
-使用 Elan 安装 `lean-toolchain` 指定的版本，在仓库根目录执行：
+使用 Elan、Git 和 Python 3.9 以上版本，在仓库根目录执行。首次构建使用初始化脚本：
 
 ```sh
-lake build          # 全部目标
+bash scripts/bootstrap.sh  # 读取锁文件，生成上游模块并核对哈希，拉取缓存，构建
+lake build          # 后续增量构建
 lake build Z2BMS    # 公共库
 lake build TR0      # 首个子项目及其依赖
 ```
@@ -31,4 +32,4 @@ lake build TR0      # 首个子项目及其依赖
 - [Sigmoid：有限行与投射理解](https://github.com/hzyhhzy/proof-theoretic-ordinal-results/tree/main/bms-bounds)
 - [Small Stegert 截点](https://github.com/zball-bz/small-stegert-bms)
 
-上述链接为参考资料，当前框架只导入 Lean 自带库。
+三个 Lean 依赖的版本见 [lake-manifest.json](lake-manifest.json)。Sigmoid 的部分模块由其仓库的 `Upper/prepare.py` 从锁定的 Goucher Git 对象生成；不要用没有 Git 历史的源码快照替代。

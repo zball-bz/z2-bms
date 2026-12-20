@@ -1,4 +1,5 @@
-import Init
+import Z2BMS.Matrix.Expose
+import Z2BMS.Matrix.Rank
 
 /-!
 # Z₂ and BM4
