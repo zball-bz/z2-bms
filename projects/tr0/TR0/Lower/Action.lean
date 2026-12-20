@@ -1,12 +1,12 @@
 import TR0.Lower.Pullback
 
 /-!
-# Concrete arithmetical forest action for `SharpStep 0`
+# Concrete arithmetical forest action for `SharpStep`
 
-Constructs `sharpAction : Action` from a primitive recursive certificate
-`checkSharpStep` adapting `BMSBounds.Forest.Word.checkStep` over the same
-witness type `BMSBounds.Forest.Word.StepData`, strengthened with the exact
-side conditions of `SharpStep 0`:
+Constructs `openStepCode` for `SharpStep d` from a primitive recursive
+certificate `checkOpenStep` adapting `BMSBounds.Forest.Word.checkStep` over the
+same witness type `BMSBounds.Forest.Word.StepData`, strengthened with the exact
+side conditions of `SharpStep d`:
 
 - parallel repeat: `l = i + 1`, `∀ k, Word.get v k = 0`, and `0 < m`;
 - nested branch: `Word.mark v r i` and `∀ k, r < k → Word.get v k = 0`.
@@ -76,16 +76,21 @@ theorem allZeroFrom_pr {α : Type} [Primcodable α] {v s : α → ℕ}
       (nat_add.comp (fst.comp snd) (snd.comp snd)).to₂
   exact (Primrec.eq.comp f (const 0)).of_eq (fun p => allZeroFrom_iff_fold (v p) (s p))
 
+/-- Target predicate coding `SharpStep p.1 (Word.word p.2.1) (Word.word p.2.2)`. -/
+def openStepTest (p : Word.Triple) : Prop :=
+  SharpStep p.1 (Word.word p.2.1) (Word.word p.2.2)
+
 /-- Target predicate coding `SharpStep 0 (Word.word p.1) (Word.word p.2)`. -/
 def sharpStepTest (p : StepPair) : Prop :=
   SharpStep 0 (Word.word p.1) (Word.word p.2)
 
 /-- Certificate checker adapted from `BMSBounds.Forest.Word.checkStep` over the
 same witness type `BMSBounds.Forest.Word.StepData`, strengthened with the exact
-`SharpStep 0` side conditions:
+`SharpStep d` side conditions:
 - parallel repeat: `l = i + 1`, `∀ k, Word.get v k = 0`, and `0 < m`;
 - nested branch: `Word.mark v r i` and `∀ k, r < k → Word.get v k = 0`. -/
-def checkSharpStep (p : StepPair × Word.StepData) : Prop :=
+def checkOpenStep (p : Word.Triple × Word.StepData) : Prop :=
+  let d := p.1.1
   let f := p.2.1
   let i := p.2.2.1
   let e := p.2.2.2.1
@@ -94,61 +99,71 @@ def checkSharpStep (p : StepPair × Word.StepData) : Prop :=
   let v := p.2.2.2.2.2.2.1
   let r := p.2.2.2.2.2.2.2.1
   let m := p.2.2.2.2.2.2.2.2
-  let g := Word.word p.1.1
-  let z := Word.word p.1.2
+  let g := Word.word p.1.2.1
+  let z := Word.word p.1.2.2
   g = z ++ [(l, v)] ∨
-  g = f ++ (i, e) :: (w ++ [(l, v)]) ∧ 0 ≤ i ∧ i < l ∧ Word.high (i + 1) w ∧
+  g = f ++ (i, e) :: (w ++ [(l, v)]) ∧ d ≤ i ∧ i < l ∧ Word.high (i + 1) w ∧
     ((l = i + 1 ∧ (∀ k, Word.get v k = 0) ∧ 0 < m ∧
         z = f ++ Word.copies ((i, e) :: w) m) ∨
      (Word.mark v r i ∧ (∀ k, r < k → Word.get v k = 0) ∧
         z = f ++ (i, e) :: Word.branches w i l (Word.mix r e v) m))
 
-/-- Primitive recursive certificate for `checkSharpStep`, adapted from
+/-- Specialization of `checkOpenStep` at root depth `0`. -/
+def checkSharpStep (p : StepPair × Word.StepData) : Prop :=
+  checkOpenStep ((0, p.1), p.2)
+
+/-- Primitive recursive certificate for `checkOpenStep`, adapted from
 `BMSBounds.Forest.Word.checkStep_pr`. -/
-theorem checkSharpStep_pr : PrimrecPred checkSharpStep := by
+theorem checkOpenStep_pr : PrimrecPred checkOpenStep := by
   open Primrec in
-  have f : Primrec (fun p : StepPair × Word.StepData => p.2.1) := fst.comp snd
-  have i : Primrec (fun p : StepPair × Word.StepData => p.2.2.1) := fst.comp (snd.comp snd)
-  have e : Primrec (fun p : StepPair × Word.StepData => p.2.2.2.1) :=
+  have d : Primrec (fun p : Word.Triple × Word.StepData => p.1.1) := fst.comp fst
+  have f : Primrec (fun p : Word.Triple × Word.StepData => p.2.1) := fst.comp snd
+  have i : Primrec (fun p : Word.Triple × Word.StepData => p.2.2.1) := fst.comp (snd.comp snd)
+  have e : Primrec (fun p : Word.Triple × Word.StepData => p.2.2.2.1) :=
     fst.comp (snd.comp (snd.comp snd))
-  have w : Primrec (fun p : StepPair × Word.StepData => p.2.2.2.2.1) :=
+  have w : Primrec (fun p : Word.Triple × Word.StepData => p.2.2.2.2.1) :=
     fst.comp (snd.comp (snd.comp (snd.comp snd)))
-  have tail : Primrec (fun p : StepPair × Word.StepData => p.2.2.2.2.2) :=
+  have tail : Primrec (fun p : Word.Triple × Word.StepData => p.2.2.2.2.2) :=
     snd.comp (snd.comp (snd.comp (snd.comp snd)))
   have l := fst.comp tail
   have v := fst.comp (snd.comp tail)
   have r := fst.comp (snd.comp (snd.comp tail))
   have m := snd.comp (snd.comp (snd.comp tail))
-  have g : Primrec (fun p : StepPair × Word.StepData => Word.word p.1.1) :=
-    Word.readWord.comp (fst.comp fst)
-  have z : Primrec (fun p : StepPair × Word.StepData => Word.word p.1.2) :=
-    Word.readWord.comp (snd.comp fst)
+  have g : Primrec (fun p : Word.Triple × Word.StepData => Word.word p.1.2.1) :=
+    Word.readWord.comp (fst.comp (snd.comp fst))
+  have z : Primrec (fun p : Word.Triple × Word.StepData => Word.word p.1.2.2) :=
+    Word.readWord.comp (snd.comp (snd.comp fst))
   have last := list_cons.comp (l.pair v) (const [])
   have root := i.pair e
   have block := list_cons.comp root w
   have out := list_append.comp f
     (list_cons.comp root (Word.branches_pr w i l (Word.mix_pr r e v) m))
-  have zeroAll : PrimrecPred (fun p : StepPair × Word.StepData =>
+  have zeroAll : PrimrecPred (fun p : Word.Triple × Word.StepData =>
       ∀ k, Word.get p.2.2.2.2.2.2.1 k = 0) :=
     (allZeroFrom_pr v (const 0)).of_eq (fun _ => by simp [allZeroFrom])
-  have zeroGt : PrimrecPred (fun p : StepPair × Word.StepData =>
+  have zeroGt : PrimrecPred (fun p : Word.Triple × Word.StepData =>
       ∀ k, p.2.2.2.2.2.2.2.1 < k → Word.get p.2.2.2.2.2.2.1 k = 0) :=
     (allZeroFrom_pr v (Primrec.succ.comp r)).of_eq (fun _ => by simp [allZeroFrom])
   exact (Primrec.eq.comp g (list_append.comp z last)).or
     ((Primrec.eq.comp g (list_append.comp f (list_cons.comp root (list_append.comp w last)))).and
-      ((nat_le.comp (const 0) i).and ((nat_lt.comp i l).and
+      ((nat_le.comp d i).and ((nat_lt.comp i l).and
         ((Word.high_pr.comp (Primrec.succ.comp i) w).and
           (((Primrec.eq.comp l (Primrec.succ.comp i)).and
             (zeroAll.and ((nat_lt.comp (const 0) m).and
               (Primrec.eq.comp z (list_append.comp f (Word.copies_pr.comp block m)))))).or
            ((Word.mark_pr v r i).and (zeroGt.and (Primrec.eq.comp z out))))))))
 
-/-- Uniform arithmetical `TestCode` for `sharpStepTest`, eliminating
+/-- Primitive recursive certificate for `checkSharpStep`, specializing
+`checkOpenStep_pr` at depth `0`. -/
+theorem checkSharpStep_pr : PrimrecPred checkSharpStep :=
+  checkOpenStep_pr.comp (((Primrec.const 0).pair Primrec.fst).pair Primrec.snd)
+
+/-- Uniform arithmetical `TestCode` for `openStepTest`, eliminating
 `BMSBounds.Forest.Word.StepData` via `TestCode.ex.congr`. -/
-theorem sharpStep_code : Nonempty (Uniform.TestCode sharpStepTest) := by
-  obtain ⟨tc⟩ := Uniform.testCode checkSharpStep_pr
+theorem openStep_code : Nonempty (Uniform.TestCode openStepTest) := by
+  obtain ⟨tc⟩ := Uniform.testCode checkOpenStep_pr
   refine ⟨tc.ex.congr ?_⟩
-  rintro ⟨gx, zx⟩
+  rintro ⟨d, gx, zx⟩
   constructor
   · rintro ⟨⟨p, i, e, w, l, v, r, m⟩, hdel | ⟨eq, di, il, hw, hbr⟩⟩
     · exact .inl ⟨(l, v), hdel⟩
@@ -162,9 +177,30 @@ theorem sharpStep_code : Nonempty (Uniform.TestCode sharpStepTest) := by
     · exact ⟨(p, i, e, w, l, v, 0, m), .inr ⟨eq, di, il, hw, .inl ⟨hl, hz0, hm, hz⟩⟩⟩
     · exact ⟨(p, i, e, w, l, v, r, m), .inr ⟨eq, di, il, hw, .inr ⟨hmark, hgt0, hz⟩⟩⟩
 
-/-- Chosen uniform `TestCode` implementing `sharpStepTest`. -/
-noncomputable def sharpStepCode : Uniform.TestCode sharpStepTest :=
-  Classical.choice sharpStep_code
+/-- Chosen uniform `TestCode` implementing `openStepTest`. -/
+noncomputable def openStepCode : Uniform.TestCode openStepTest :=
+  Classical.choice openStep_code
+
+theorem openStepCode_std (d x y : ℕ) :
+    openStepCode.op fullModel (Uniform.pack (M := fullModel) d (Uniform.pack x y)) ↔
+      SharpStep d (Word.word x) (Word.word y) := by
+  rw [Uniform.pack_std, Uniform.pack_std]
+  exact openStepCode.std (d, x, y)
+
+/-- Chosen uniform `TestCode` implementing `sharpStepTest`, specializing
+`openStepCode` at depth `0` so `sharpAction.step` matches `sharpOps.step` at
+`DiagramColumns.zero` definitionally. -/
+noncomputable def sharpStepCode : Uniform.TestCode sharpStepTest where
+  op M p := openStepCode.op M (Uniform.pack (DiagramColumns.zero M) p)
+  ar hx := openStepCode.ar (Uniform.pack_val (Uniform.Scene.Tm.zero _).val hx)
+  std p := by
+    change openStepCode.op fullModel (Uniform.pack (M := fullModel) 0 (Encodable.encode p)) ↔ _
+    rw [Uniform.pack_std]
+    exact openStepCode.std (0, p)
+
+/-- Uniform arithmetical `TestCode` for `sharpStepTest`. -/
+theorem sharpStep_code : Nonempty (Uniform.TestCode sharpStepTest) :=
+  ⟨sharpStepCode⟩
 
 theorem sharpStepCode_std (x y : ℕ) :
     sharpStepCode.op fullModel (Uniform.pack (M := fullModel) x y) ↔
