@@ -19,16 +19,16 @@ $$
 
 `TR0.calibration_iff` 是等价判据。对每个 $k\ge0$，它把等式分为两个方向：
 
-- **待证** `Lower k`：对每个外部固定 m，给出 $R_{k+1}$ 的良序表示，序型严格超过 $\rho(L_{k+3}[m])$。
+- **已证 $k=0$，其余待证** `Lower k`：对每个外部固定 m，给出 $R_{k+1}$ 的良序表示，序型严格超过 $\rho(L_{k+3}[m])$。
 - **已证** `UpperBound k`：对 $R_{k+1}$ 的每个良序表示，其序型不超过 $b_k$。
 
 [三支反模型](upper.md) 已证明上界。结合 `ca_le_pto` 和 `between_ca`，现在有
 
-$
+$$
 p_{k+1}\le r_{k+1}\le b_k<p_{k+2}\le r_{k+2}.
-$
+$$
 
-特别地，正层级 TR 的范数严格递增。另有 $r_1\le b_0<\mathrm{SSO}<p_2\le r_2$。见[推论](TR0/Consequences.lean)和[严格前段独立性](threshold.md)。$r_{k+1}=b_k$ 仍等价于 `Lower k`，不是新增公理。
+特别地，正层级 TR 的范数严格递增。另有 $p_1<r_1=b_0<\mathrm{SSO}<p_2\le r_2$。见[推论](TR0/Consequences.lean)和[严格前段独立性](threshold.md)。$r_{k+1}=b_k$ 等价于 `Lower k`。[开放森林主引理](main.md)给出第一层的该方向，以及高层级的条件定理。
 
 ### 下界：由初始点的停止性得到真实良序证明
 

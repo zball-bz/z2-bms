@@ -1,16 +1,12 @@
 import Z2BMS
 import TR0.Independence
-import TR0.Lower.SharpOracle
-import TR0.Lower.Graph
-import TR0.Lower.Tower
-import TR0.Lower.CollarNat
-import TR0.Lower.Restrict
-import TR0.Lower.Packet
+import TR0.Lower.Endpoint
 
 /-!
 # Projective transfinite recursion
 
-Unconditional upper bound and independence at the five-column cut, for all
-positive levels. The reverse inequality is reduced to internal forest closure.
-The first-level tower and the well-order on its descent histories are available.
+`TR0.pi11_tr0_eq_cut` gives the exact rank at level one.
+`TR0.Upper.pto_le_cut` holds at every positive level. For the reverse
+inequality, `TR0.LowerBound.lower_of_supply` isolates the remaining
+higher-level reflection requirement.
 -/

@@ -23,4 +23,4 @@ $$
 
 对于第二条，用 Sigmoid 的 [MatrixCut.provable_iff](https://github.com/hzyhhzy/proof-theoretic-ordinal-results/blob/dc3aa06557e77eb90bf8f961693a00182fc169a3/bms-bounds/MatrixCut.lean) 取得一个在第 $k+2$ 层理解理论中已有推导的公式，再由 `caToTR` 和理论的单调性提升。该公式允许合取标准模型中为真的算术条件，仍对每一对标准数给出原来的关系。没有把这些算术真句加进 TR 的公理表。
 
-上述区间是一个**充分条件**。这里没有声称第 $k+1$ 层能证明每个严格低于 $b_k$ 的矩阵前段；后者涉及未完成的下界。
+上述区间是一个**充分条件**。这里没有声称第 $k+1$ 层能证明每个严格低于 $b_k$ 的矩阵前段；这里的充分条件来自上界，独立于下界论证。

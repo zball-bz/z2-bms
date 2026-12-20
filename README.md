@@ -3,7 +3,14 @@
 Lean 4 foundations for ordinal analysis of second-order arithmetic via BM4.
 
 目标是把 BM4 的有限组合、对象理论的推导和证明论序数比较分开验证。
-首个子项目已验证任意高度的[五列截点](projects/tr0/geometry.md)及 [TR 对象理论](projects/tr0/theory.md)，证明每个正层级的 [TR 五列上界](projects/tr0/upper.md)和[严格前段的独立性](projects/tr0/threshold.md)。**等式的下界尚未完成。** [第一层反射链](projects/tr0/chain.md)已经在任意内部良序上构造。
+已在 Lean 中证明[第一层 TR 的五列等式](projects/tr0/main.md)：
+
+$$
+|\Pi^1_1\text{-}\mathsf{TR}_0|_{\mathrm{WO}} =
+\rho\big((000)(111)(211)(310)(200)\big).
+$$
+
+入口定理是 [TR0.pi11_tr0_eq_cut](projects/tr0/TR0/Lower/Endpoint.lean)。右侧为 BM4 生成序中的严格前段序型。所有正层级的[五列上界](projects/tr0/upper.md)和[严格前段独立性](projects/tr0/threshold.md)也已证。**第二层及更高层的反向下界仍待完成**，剩余条件是对相应投射测试构造[反射模型列](projects/tr0/history.md)。
 
 ## 构建
 

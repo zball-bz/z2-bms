@@ -52,4 +52,4 @@ $$
 
 [Tower.lean](TR0/Lower/Tower.lean) 把所有 $A_p$ 组成一个内部实数。`first_tower` 实现第一层的上述结论；`tower_of_chain` 对更高层也通用，但要求已给出相应测试深度的模型链。
 
-[World.lean](TR0/Lower/World.lean) 验证根头资格及模板许可的下传，[Stitch.lean](TR0/Lower/Stitch.lean) 验证在已许可前缀后接一个绝对归纳封闭意义下的良基尾部仍获许可。`Invert.lean` 和 `CollarNat.lean` 分别检查抬高后能否还原原动作，以及何时允许在包裹的根处平行复制。**这些是主引理的组成部分**；单有历史树和模型列并不足以断言整个五列森林归纳封闭。
+[World.lean](TR0/Lower/World.lean) 验证根头资格及模板许可的下传，[Stitch.lean](TR0/Lower/Stitch.lean) 验证在已许可前缀后接一个绝对归纳封闭意义下的良基尾部仍获许可。`Invert.lean` 和 `CollarNat.lean` 分别检查抬高后能否还原原动作，以及何时允许在包裹的根处平行复制。这些步骤在[主引理](main.md)中合用。
