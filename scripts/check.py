@@ -34,6 +34,25 @@ TR0.closure_of_z2
 TR0.z2_models_tr
 TR0.Upper.initial
 TR0.Upper.high_refresh
+Z2BMS.Logic.norm_z2
+Z2BMS.Logic.derive
+TR0.models_ca
+TR0.caToTR
+TR0.trToZ2
+TR0.ca_le_pto
+TR0.pto_le_z2
+TR0.pto_cofinal
+TR0.calibration_iff
+TR0.Upper.Seal.excludes_keys
+TR0.Upper.settle
+TR0.Upper.Rules.eval_unique
+TR0.Upper.Rules.persistent
+TR0.Upper.Pool.demand
+TR0.Upper.Pool.challenge_generic_wellOrder
+TR0.Upper.Pool.minimum_generic
+TR0.LowerBound.lower_of_stops
+TR0.LowerBound.lower_of_guarded_stops
+TR0.LowerBound.exists_primitive_of_stops
 """.split()
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 

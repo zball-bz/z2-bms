@@ -1,8 +1,8 @@
 import Z2BMS
-import TR0.Geometry.Bracket
-import TR0.Theory.FromZ2
-import TR0.Theory.Singleton
-import TR0.Upper.Frame
+import TR0.Calibration
+import TR0.Upper.Challenge
+import TR0.Upper.Minimum
+import TR0.Lower.Transfer
 
 /-!
 # Projective transfinite recursion

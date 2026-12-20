@@ -1,6 +1,8 @@
 import Z2BMS.Matrix.Expose
 import Z2BMS.Matrix.Rank
 import Z2BMS.Matrix.Transport
+import Z2BMS.Logic.Norm
+import Z2BMS.Model.Names
 
 /-!
 # Z₂ and BM4

@@ -18,8 +18,8 @@ $$
 
 1. [对象理论](theory.md)：参数化的内部递归公理、标准模型、由单点序得到同层理解以及任意 Z₂ 模型中的拼接证明。
 2. 矩阵：[四次定向复制的证明](geometry.md)；[生成性](TR0/Geometry/Construction.lean)、[父表](TR0/Geometry/Parents.lean)、[首步](TR0/Geometry/FirstStep.lean)和[共尾定理](TR0/Geometry/Cut.lean)。
-3. 下界：开放森林的下降历史、模型链及向对象理论传回良序证明。
+3. 下界：[从编码停止性传回 Hilbert 推导](TR0/Lower/Transfer.lean)是条件定理，仍需开放森林的下降历史与模型链。
 4. 上界：[初始站点和高行刷新](TR0/Upper/Frame.lean)已证。还需在同一极限模型中解释真值并完成三支递归任务。
-5. 汇合：检查两个方向所用的理论和比较编码是否一致，再审计主定理依赖。
+5. [汇合判据](TR0/Calibration.lean)：定义 TR 的 WO 范数，证明两族分别共尾于完整二阶算术，并分离逐点等式的两个未决目标。见[详细证明与现状](bounds.md)。
 
 本目录不分发原作者的交接包、历史草稿或源码快照。
