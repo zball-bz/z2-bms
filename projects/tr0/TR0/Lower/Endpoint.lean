@@ -36,12 +36,17 @@ def Supplied (h : Nat) : Prop :=
     System D (RelativeChains.language (TR0.models_ca hm) X h) P →
     ∃ Ω, Supply D (RelativeChains.language (TR0.models_ca hm) X h) P t Ω
 
-/-- Conditional lower bound at level `k` from uniform tower supply at height
-`k + 1`. -/
-theorem lower_of_supply (k : Nat) (sp : Supplied (k + 1)) : TR0.Lower k := by
-  apply lower_of_sharp k
+/-- Per-child guarded stopping certificate at level `k` from uniform tower
+supply at height `k + 1`. -/
+theorem stops_of_supply (k : Nat) (sp : Supplied (k + 1)) :
+    ∃ g : Nat → Sentence sig,
+      (∀ m, Item1IntrinsicArithmeticLeaves.Arithmetic (g m)) ∧
+      (∀ m, (g m).TrueIn fullModel) ∧
+      ∀ m, GuardedStops (k + 1) (k + 3) (Z2BMS.Matrix.child (Five.cut k) m) (g m) := by
+  apply guarded_stops_of_closed k sharpAction
   obtain ⟨J, N, T, j, a, t, hJ, hN, hT, hkit⟩ := kits (k + 1)
   intro m
+  rw [render_series k m]
   have hcomb := hkit.both
     ((stem_guard_sharp (k := k) (m := m) j hJ).both (header_scoped_guard (k + 1)))
   refine (Guard.ofTrue ?_).apply hcomb
@@ -59,6 +64,12 @@ theorem lower_of_supply (k : Nat) (sp : Supplied (k + 1)) : TR0.Lower k := by
     sp M hm X (sharpOps M) (T M) P (sharp_effective.readable M) (t.readable M) kit.tr E
   have hmem := root_closed E kit supply (m + 1) hsc hclosed
   rwa [hroot] at hmem
+
+/-- Conditional lower bound at level `k` from uniform tower supply at height
+`k + 1`. -/
+theorem lower_of_supply (k : Nat) (sp : Supplied (k + 1)) : TR0.Lower k := by
+  obtain ⟨g, ag, hg, hstop⟩ := stops_of_supply k sp
+  exact lower_of_guarded_stops k g ag hg hstop
 
 /-- Unconditional tower supply at height `1` from `first_supply`. -/
 theorem first_supplied : Supplied 1 := by

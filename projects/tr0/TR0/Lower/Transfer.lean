@@ -68,7 +68,7 @@ private theorem cut_total (p : Z2BM4.Presentation) (c x y : Nat) :
   · exact p.comparable x y
   · omega
 
-private theorem sourceCodeLess {h : Nat} {a b : GeneratedArray}
+theorem sourceCodeLess {h : Nat} {a b : GeneratedArray}
     (ha : HeightDescent.height_l a.val ≤ h) (hb : HeightDescent.height_l b.val ≤ h)
     (ab : GeneratedStrictDescent a b) :
     (fixedHeightPresentation h).lt (code_l a) (code_l b) := by
@@ -163,7 +163,7 @@ private theorem height_cut (k : Nat) :
       simp [supportHeight_replicate_one]
     _ ≤ trimHeight (Five.target k) := supportHeight_le_trimHeight_of_mem hmem
 
-private theorem height_child_cut (k m : Nat) :
+theorem height_child_cut (k m : Nat) :
     HeightDescent.height_l (child (Five.cut k) m).val ≤ k + 3 := by
   have hne : (Five.cut k).val.raw ≠ [] := by
     rw [Five.cut_raw k]

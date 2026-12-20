@@ -196,8 +196,125 @@ TR0.LowerBound.first_supplied
 TR0.LowerBound.first_lower
 TR0.pi11_tr0_eq_cut
 TR0.ca_one_lt_tr_one
+TR0.Higher.mark_iff
+TR0.Higher.earlierTerm_iff
+TR0.Higher.position_iff
+TR0.Higher.name_in_span
+TR0.Higher.name_in_catalogue
+TR0.Higher.named_roots
+TR0.Higher.collect_many
+TR0.Higher.band
+TR0.Higher.cover
+TR0.Higher.Band.chooses_iff
+TR0.Higher.name_bad_code
+TR0.Higher.library
+TR0.Higher.probe_universal
+TR0.Higher.Indexed.agree
+TR0.Higher.Indexed.exSet
+TR0.Higher.Indexed.exNum
+TR0.Higher.indexed_task
+TR0.Higher.indexed_chooses
+TR0.Higher.captured_choice
+TR0.Higher.captured_saturates
+TR0.Higher.captured_rich
+TR0.Higher.jump_exist
+TR0.Higher.jump_solution
+TR0.Higher.Band.jump_read
+TR0.Higher.jump_column
+TR0.Higher.valid_unique
+TR0.Higher.Band.valid_iff
+TR0.Higher.indexed_readJump
+TR0.Higher.indexed_valid
+TR0.Higher.indexed_valid_exists
+TR0.Higher.retains_history
+TR0.Higher.history_window
+TR0.Higher.accum_mem
+TR0.Higher.slice_domain_present
+TR0.Higher.slices_dom
+TR0.Higher.slices_captured
+TR0.Higher.block_wo
+TR0.Higher.captured_solution
+TR0.Higher.block_solution
+TR0.Higher.stage_data
+TR0.Higher.owns_decoded_history
+TR0.Higher.higher_chains
+TR0.Higher.route_in
+TR0.Higher.cascade_in
+TR0.Higher.run_in
+TR0.Higher.supply_of_chains
+TR0.Higher.higher_supplied
+TR0.Higher.supplied
+TR0.LowerBound.stops_of_supply
+TR0.lower
+TR0.pto_eq_cut
+TR0.pi1_tr0_eq_bms
+TR0.ca_lt_tr
+TR0.interleaving
+TR0.pto_eq_rank_iff
+TR0.rank_lt_pto_iff
+TR0.LowerBound.segment_of_supply
+TR0.LowerBound.presented_of_supply
+TR0.matrix_independent_iff
+TR0.matrix_provable_iff
+TR0.matrix_threshold
+TR0.primitive_family
+TR0.primitivePto_le_pto
+TR0.primitivePto_eq_pto
+TR0.primitive_cofinal
 """.split()
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
+
+# Pin the statement separately from the list of names: a theorem with the same
+# name and allowed axioms could still have gained an extra premise.
+STATEMENTS = """
+section
+open YesMetaZFC.BMS StabilityFrame
+attribute [local instance] Z2BMS.Matrix.wo
+#check (TR0.pi1_tr0_eq_bms :
+  ∀ n : Nat, 0 < n → ∃ a : GeneratedArray,
+    a.val.raw = [
+      List.replicate (n+2) 0,
+      List.replicate (n+2) 1,
+      2 :: List.replicate (n+1) 1,
+      3 :: 1 :: List.replicate n 0,
+      2 :: List.replicate (n+1) 0] ∧
+    (⨆ p : Z2BMS.Logic.Presentation (TR0.theory n), p.type (TR0.full_models n)) =
+      Ordinal.typein GeneratedStrictDescent a)
+#check (TR0.interleaving :
+  ∀ n : Nat, 0 < n → BMSBounds.pto n < TR0.pto n ∧ TR0.pto n < BMSBounds.pto (n+1))
+#check (TR0.primitivePto_eq_pto :
+  ∀ n : Nat, 0 < n → TR0.primitivePto n = TR0.pto n)
+end
+"""
+
+# Inspect every local safe definition and theorem, including private helpers.
+# This also covers declarations outside the dependency cone of the headline results.
+MODULE_AUDIT = """
+open Lean
+
+run_cmd do
+  let env ← getEnv
+  let allowed : List Name := [ALLOWED_NAMES]
+  let mut modules : Nat := 0
+  let mut decls : Nat := 0
+  let mut thms : Nat := 0
+  for (m, data) in env.header.moduleNames.zip env.header.moduleData do
+    unless m.getRoot == `TR0 || m.getRoot == `Z2BMS do continue
+    modules := modules + 1
+    for name in data.constNames do
+      let some ci := env.find? name | throwError "missing declaration: {name}"
+      if ci.isUnsafe then continue
+      match ci with
+      | .thmInfo _ => thms := thms + 1
+      | .defnInfo _ | .opaqueInfo _ | .axiomInfo _ => pure ()
+      | _ => continue
+      decls := decls + 1
+      for ax in (← collectAxioms name) do
+        unless allowed.contains ax do
+          throwError "unexpected axiom {ax} in {name}"
+  if thms == 0 then throwError "no local theorems found"
+  logInfo m!"Local axiom audit: {modules} modules, {decls} declarations including {thms} theorems"
+""".replace("ALLOWED_NAMES", ", ".join(f"`{name}" for name in sorted(ALLOWED)))
 
 
 def run(*args, **kwargs):
@@ -209,12 +326,16 @@ def main():
     parser.add_argument("--quick", action="store_true", help="skip fresh kernel replay")
     args = parser.parse_args()
     run("lake", "--wfail", "build")
-    lines = ["import TR0"]
+    lines = ["import Lean", "import TR0"]
     for name in THEOREMS:
         lines.extend([f"#check {name}", f"#print axioms {name}"])
-    result = run("lake", "env", "lean", "--stdin", input="\n".join(lines) + "\n",
-                 encoding="utf8", stdout=subprocess.PIPE)
-    print(result.stdout, end="")
+    lines.extend([STATEMENTS, MODULE_AUDIT])
+    result = subprocess.run(
+        ["lake", "env", "lean", "--stdin"], cwd=ROOT, input="\n".join(lines) + "\n",
+        encoding="utf8", stdout=subprocess.PIPE,
+    )
+    print(result.stdout, end="", flush=True)
+    result.check_returncode()
     for name in THEOREMS:
         match = re.search(
             rf"'{re.escape(name)}' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])",

@@ -16,7 +16,7 @@ $$
 <|\Pi^1_2\text{-}\mathsf{CA}_0|_{\rm WO}.
 $$
 
-本章把 JFIEROWJFIOQWEIOJFIO 的五列构想与 Sigmoid 的[开放森林法](https://github.com/hzyhhzy/proof-theoretic-ordinal-results/blob/dc3aa06557e77eb90bf8f961693a00182fc169a3/bms-bounds/FORESTS.zh-CN.md)结合。形式化采用[带重复分支的历史树](history.md)，仅需一次主历史的 KB 归纳。末尾辅助森林直接用自身的归纳原理处理。先叙述一般正层级的相对定理，末节说明如何兑现第一层的假设。
+本章把 JFIEROWJFIOQWEIOJFIO 的五列构想与 Sigmoid 的[开放森林法](https://github.com/hzyhhzy/proof-theoretic-ordinal-results/blob/dc3aa06557e77eb90bf8f961693a00182fc169a3/bms-bounds/FORESTS.zh-CN.md)结合。形式化采用[带重复分支的历史树](history.md)，仅需一次主历史的 KB 归纳。末尾辅助森林直接用自身的归纳原理处理。先叙述一般正层级的相对定理，末节说明如何兑现各层的假设。
 
 ## 1. 要证的封闭性
 
@@ -85,4 +85,4 @@ $$
 
 对 `Safe r` 自身只在 Lean 元理论中对标准自然数 $r$ 归纳。每个外部固定的 $m$ 取 $r=m+1$，由 [Stem.lean](TR0/Lower/Stem.lean) 和 `root_closed` 得到首步森林的内部归纳。这里使用的纯数字条件全部由 [Kit.lean](TR0/Lower/Kit.lean) 等处在标准模型中证明。经[拉回、加算术条件和转为 Hilbert 推导](bounds.md)，每个首步都得到一个严格更大的可证序型，故五列秩不超过 TR 范数。
 
-[lower_of_supply](TR0/Lower/Endpoint.lean) 对所有正层级完成了这一归约。第一层由 [first_supply](TR0/Lower/Supply.lean) 和 [first_tower](TR0/Lower/Tower.lean) 兑现，故合并上界得到本章开头的等式。这里没有把外部的逐个首步证明合成一条 TR 内部的全称证明；这正是它与[截点独立性](threshold.md)相容的原因。
+[lower_of_supply](TR0/Lower/Endpoint.lean) 对所有正层级完成了这一归约。第一层由 [first_supply](TR0/Lower/Supply.lean) 和 [first_tower](TR0/Lower/Tower.lean) 兑现，故合并上界得到本章开头的等式。从第二层开始，使用[高层相对反射证明](higher.md)的 `higher_supplied`。因此所有 $n\ge1$ 的下界也都成立，见 [Equality.lean](TR0/Equality.lean)。这里没有把外部的逐个首步证明合成一条 TR 内部的全称证明；这正是它与[截点独立性](threshold.md)相容的原因。

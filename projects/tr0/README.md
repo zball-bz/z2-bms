@@ -1,26 +1,33 @@
 # TR₀：投射超限递归
 
-**第一层等式和全正层级上界已证。更高层下界尚待证明。** 从总仓库根目录运行 `lake build TR0`。
-[TR0.lean](TR0.lean) 是子项目入口。
+[TR0.lean](TR0.lean) 是子项目入口。在总仓库根目录按[构建说明](../../README.md)完成初始化后运行 `lake build TR0`。
 
-研究目标是验证 JFIEROWJFIOQWEIOJFIO 提出的五列截点。对外部固定的
-$n\ge 1$，令 $h=n+2$，目标等式为
+## 等式与索引
+
+JFIEROWJFIOQWEIOJFIO 提出的五列截点在所有正层级成立。设 $n\ge 1$，$h=n+2$，$k=n-1$。则
 
 $$
-\lvert\Pi^1_n\text{-}\mathsf{TR}_0\rvert_{\mathrm{WO}}
-=\rho\big((0^h)(1^h)(2\,1^{h-1})(31)(2)\big).
+\left|\Pi^1_n\text{-}\mathsf{TR}_0\right|_{\mathrm{WO}}
+=\rho(L_h),\qquad L_h=(0^h)(1^h)(2\,1^{h-1})(31)(2).
 $$
 
-矩阵按列书写，幂表示重复数字，短列补零。右侧取严格前段序型。
-第一例是 `0 111 211 31 2`，由 [TR0.pi11_tr0_eq_cut](TR0/Lower/Endpoint.lean) 给出无条件等式。算术递归不套用这个公式。
+在 Lean 中，相应的两个接口是 [TR0.pto_eq_cut 与 TR0.pi1_tr0_eq_bms](TR0/Equality.lean)。前者对所有 `k : Nat` 断言 `TR0.pto (k+1) = Z2BMS.Matrix.rank (TR0.Five.cut k)`；后者对任意正整数 `n` 给出生成矩阵及五列原始数据。取 `k=0` 正是三行矩阵 `(000)(111)(211)(310)(200)`，其秩在第一层理解与 Small Stegert 序数之间。
 
-## 证明接口
+## 怎样复核
 
-1. [对象理论](theory.md)：参数化的内部递归公理、标准模型、由单点序得到同层理解以及任意 Z₂ 模型中的拼接证明。
-2. 矩阵：[四次定向复制的证明](geometry.md)；[生成性](TR0/Geometry/Construction.lean)、[父表](TR0/Geometry/Parents.lean)、[首步](TR0/Geometry/FirstStep.lean)和[共尾定理](TR0/Geometry/Cut.lean)。
-3. 上界：[公式门真值](truth.md)、[三支反模型证明](upper.md)与 [Lean 汇合定理](TR0/Upper/Exact.lean)。每个可证序型严格小于截点；取上确界得到 $\le$。
-4. [推论](TR0/Consequences.lean)：正层级严格递增，第一层在 SSO 以下，第二层及以后在 SSO 以上。[独立性与可证性阈值](threshold.md)直接处理规范码关系，不假设孤立码之间可比。
-5. 下界：[第一层反射链与前段并](chain.md)已完成。[内部下降历史与共尾阶段](history.md)说明如何安排重复任务。[从内部森林归纳传回 Hilbert 推导](TR0/Lower/Pullback.lean)和[开放森林主引理](main.md)已将一般情形归约到 `Supplied n`。该条件已在第一层兑现。
-6. [范数与界](bounds.md)：[Calibration.lean](TR0/Calibration.lean) 定义 TR 的 WO 范数并证明两族分别共尾于完整二阶算术。`calibration_iff_lower` 将逐点等式的剩余义务精确地表述为 `Lower k`。
+先读[对象理论](theory.md)与[范数](bounds.md)，再看[五列几何](geometry.md)。两侧证明在 `TR0.calibration_iff` 汇合，但三部分的定义不互相借用结论。
 
-本目录不分发原作者的交接包、历史草稿或源码快照。
+| 方向 | 关键问题 | 中文论证 | Lean 终点 |
+| --- | --- | --- | --- |
+| 矩阵 | 可生成性与首步共尾性 | [四次定向复制](geometry.md) | [Five.exact_sup](TR0/Geometry/Cut.lean) |
+| 上界 | 反模型满足每个内部递归实例 | [门的真值](truth.md)、[三支分析](upper.md) | [Upper.pto_le_cut](TR0/Upper/Exact.lean) |
+| 下界 | 从每个外部固定首步得到更大的可证序型 | [任务历史](history.md)、[主引理](main.md) | [lower_of_supply](TR0/Lower/Endpoint.lean) |
+| 第一层 | 逐位解码与完整前段的内在性 | [第一层链](chain.md) | [first_supply](TR0/Lower/Supply.lean) |
+| 更高层 | 跨域保持同一个规范历史 | [正规名称](catalogue.md)、[高层模型列](higher.md) | [Higher.supplied](TR0/Higher/Chain.lean) |
+| 规范前段 | 一个公式同时适用于所有正层级 | [精确阈值](threshold.md) | [matrix_threshold](TR0/Threshold.lean) |
+
+上界排除任何**单个**序型达到截点的推导；下界说明有一族序型从下方逼近截点。二者不矛盾。参见[原始递归共尾族](TR0/Primitive.lean)。
+
+## 研究来源与范围
+
+五列定位与三支、开放森林路线来自 JFIEROWJFIOQWEIOJFIO 的工作；本项目以公开的 BM4、有限行分析和 Small Stegert 形式化为依赖，重新组织并实现证明。下界改用带重复分支的内部 KB 序与相对反射模型列。这里没有将完整的高层反射保守性定理当作 Lean 公理，也不声称已证明它。本目录不分发交接压缩包、历史草稿或私人源码。

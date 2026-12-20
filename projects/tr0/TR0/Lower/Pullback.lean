@@ -139,13 +139,16 @@ theorem stopsAt_of_closed {k m : Nat} {A : Action} {M : Structure.{0, 0, 0, 0} s
   rw [← hroot] at atRoot
   exact (memX _).mp atRoot _ rfl rootQ
 
-/-- Conditional reduction of `TR0.Lower k` to guarded `ClosedAt` hypotheses for
+/-- Per-child guarded stopping certificate from guarded `ClosedAt` hypotheses for
 any arithmetical forest action `A`. -/
-theorem lower_of_closed (k : Nat) (A : Action)
+theorem guarded_stops_of_closed (k : Nat) (A : Action)
     (h : ∀ m, Uniform.Guard (fun M => Theory.Models M (TR0.theory (k + 1)) →
       ClosedAt A M (FormalEndpoint.number M
         (Encodable.encode (Picture.render (k + 2) (TR0.Five.series k m)))))) :
-    TR0.Lower k := by
+    ∃ g : Nat → Sentence sig,
+      (∀ m, Arithmetic (g m)) ∧
+      (∀ m, (g m).TrueIn fullModel) ∧
+      ∀ m, GuardedStops (k + 1) (k + 3) (child (Five.cut k) m) (g m) := by
   obtain ⟨b⟩ := Uniform.functionCode (Picture.image_pr (k + 2))
   have sim := simGuard k A b
   have combined (m : Nat) : Uniform.Guard (fun M =>
@@ -159,6 +162,16 @@ theorem lower_of_closed (k : Nat) (A : Action)
     intro M ⟨hclosed, hsim, hroot⟩ hm _
     exact stopsAt_of_closed hm b hsim hroot (hclosed hm)
   choose g ag hg hstop using combined
-  exact lower_of_guarded_stops k g ag hg (fun m M hm gm => hstop m M gm hm)
+  exact ⟨g, ag, hg, fun m M hm gm => hstop m M gm hm⟩
+
+/-- Conditional reduction of `TR0.Lower k` to guarded `ClosedAt` hypotheses for
+any arithmetical forest action `A`. -/
+theorem lower_of_closed (k : Nat) (A : Action)
+    (h : ∀ m, Uniform.Guard (fun M => Theory.Models M (TR0.theory (k + 1)) →
+      ClosedAt A M (FormalEndpoint.number M
+        (Encodable.encode (Picture.render (k + 2) (TR0.Five.series k m)))))) :
+    TR0.Lower k := by
+  obtain ⟨g, ag, hg, hstop⟩ := guarded_stops_of_closed k A h
+  exact lower_of_guarded_stops k g ag hg hstop
 
 end TR0.LowerBound

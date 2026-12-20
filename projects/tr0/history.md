@@ -50,6 +50,6 @@ $$
 - 用 `history_fresh` 找到 $i<j<p$，则第 $i$ 阶段的模型码是第 $j$ 阶段的一列，因而也是 $A_p$ 的一列。
 - 对指定的任务后继，取 `history_cofinal` 给出的 $i<q<p$。$A_q$ 包含 $Y$，且 $A_q$ 的码是第 $q$ 阶段的一列，故属于 $A_p$。
 
-[Tower.lean](TR0/Lower/Tower.lean) 把所有 $A_p$ 组成一个内部实数。`first_tower` 实现第一层的上述结论；`tower_of_chain` 对更高层也通用，但要求已给出相应测试深度的模型链。
+[Tower.lean](TR0/Lower/Tower.lean) 把所有 $A_p$ 组成一个内部实数。`first_tower` 实现第一层的上述结论；`tower_of_chain` 对更高层也通用，所需测试深度的模型链由[高层证明](higher.md)给出。
 
 [World.lean](TR0/Lower/World.lean) 验证根头资格及模板许可的下传，[Stitch.lean](TR0/Lower/Stitch.lean) 验证在已许可前缀后接一个绝对归纳封闭意义下的良基尾部仍获许可。`Invert.lean` 和 `CollarNat.lean` 分别检查抬高后能否还原原动作，以及何时允许在包裹的根处平行复制。这些步骤在[主引理](main.md)中合用。
