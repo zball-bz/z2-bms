@@ -1,6 +1,6 @@
 # TR₀：投射超限递归
 
-**阶段：矩阵部分和对象理论已建立，精确的理论上下界尚待证明。** 从总仓库根目录运行 `lake build TR0`。
+**五列上界及相应独立性已证。反向下界尚未完成。** 从总仓库根目录运行 `lake build TR0`。
 [TR0.lean](TR0.lean) 是子项目入口。
 
 研究目标是验证 JFIEROWJFIOQWEIOJFIO 提出的五列截点。对外部固定的
@@ -18,8 +18,9 @@ $$
 
 1. [对象理论](theory.md)：参数化的内部递归公理、标准模型、由单点序得到同层理解以及任意 Z₂ 模型中的拼接证明。
 2. 矩阵：[四次定向复制的证明](geometry.md)；[生成性](TR0/Geometry/Construction.lean)、[父表](TR0/Geometry/Parents.lean)、[首步](TR0/Geometry/FirstStep.lean)和[共尾定理](TR0/Geometry/Cut.lean)。
-3. 下界：[从编码停止性传回 Hilbert 推导](TR0/Lower/Transfer.lean)是条件定理，仍需开放森林的下降历史与模型链。
-4. 上界：[初始站点和高行刷新](TR0/Upper/Frame.lean)已证。[公式门真值](truth.md)和算术比较传递已证，还需实现三支递归任务。
-5. [汇合判据](TR0/Calibration.lean)：定义 TR 的 WO 范数，证明两族分别共尾于完整二阶算术，并分离逐点等式的两个未决目标。见[详细证明与现状](bounds.md)。
+3. 上界：[公式门真值](truth.md)、[三支反模型证明](upper.md)与 [Lean 汇合定理](TR0/Upper/Exact.lean)。每个可证序型严格小于截点；取上确界得到 $\le$。
+4. [推论](TR0/Consequences.lean)：正层级严格递增，第一层在 SSO 以下，第二层及以后在 SSO 以上。[独立性与可证性阈值](threshold.md)直接处理规范码关系，不假设孤立码之间可比。
+5. 下界：[第一层反射链与前段并](chain.md)已完成。[从内部森林归纳传回 Hilbert 推导](TR0/Lower/Pullback.lean)是条件定理，开放森林主引理与全层级构造尚待完成。
+6. [范数与界](bounds.md)：[Calibration.lean](TR0/Calibration.lean) 定义 TR 的 WO 范数并证明两族分别共尾于完整二阶算术。`calibration_iff_lower` 将逐点等式的剩余义务精确地表述为 `Lower k`。
 
 本目录不分发原作者的交接包、历史草稿或源码快照。

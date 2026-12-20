@@ -1,15 +1,12 @@
 import Z2BMS
-import TR0.Calibration
-import TR0.Lower.Transfer
-import TR0.Upper.Truth
-import TR0.Upper.Refute
-import TR0.Upper.Base
-import TR0.Theory.Tests
-import TR0.Lower.Forest
+import TR0.Independence
+import TR0.Lower.Action
+import TR0.Lower.Limit
 
 /-!
 # Projective transfinite recursion
 
-The five-column cut and the object theory are independently defined.
-The exact ordinal equality has not yet been established.
+Unconditional upper bound and independence at the five-column cut, for all
+positive levels. The reverse inequality is reduced to internal forest closure.
+The stage and limit codes of level-one reflection chains are available.
 -/

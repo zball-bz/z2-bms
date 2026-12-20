@@ -3,7 +3,7 @@
 Lean 4 foundations for ordinal analysis of second-order arithmetic via BM4.
 
 目标是把 BM4 的有限组合、对象理论的推导和证明论序数比较分开验证。
-已完成[五列矩阵的任意高度生成和首步共尾性](projects/tr0/geometry.md)。[TR 公理的原生公式与模型解释](projects/tr0/theory.md)也已验证。已证明两族[有相同的上确界](projects/tr0/bounds.md)，**逐层 TR 等式尚未完成**。
+首个子项目已验证任意高度的[五列截点](projects/tr0/geometry.md)及 [TR 对象理论](projects/tr0/theory.md)，证明每个正层级的 [TR 五列上界](projects/tr0/upper.md)和[严格前段的独立性](projects/tr0/threshold.md)。**等式的下界尚未完成。** [第一层反射链](projects/tr0/chain.md)已经在任意内部良序上构造。
 
 ## 构建
 
