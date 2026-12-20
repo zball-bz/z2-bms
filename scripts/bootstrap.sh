@@ -13,5 +13,5 @@ python3 "$gen" --check "$pkg/z2_eq_bm4"
 
 lake exe cache get Mathlib.Computability.Primrec.List Mathlib.Computability.RE \
   Mathlib.Logic.Godel.GodelBetaFunction Mathlib.SetTheory.Ordinal.Family \
-  Mathlib.SetTheory.Ordinal.Veblen Mathlib.SetTheory.Ordinal.Rank Mathlib.SetTheory.ZFC.Ordinal
+  Mathlib.SetTheory.Ordinal.Veblen Mathlib.SetTheory.Ordinal.Rank Mathlib.SetTheory.ZFC.Ordinal Mathlib.Tactic.DeriveCountable
 lake --wfail build

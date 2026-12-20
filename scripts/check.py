@@ -53,6 +53,27 @@ TR0.Upper.Pool.minimum_generic
 TR0.LowerBound.lower_of_stops
 TR0.LowerBound.lower_of_guarded_stops
 TR0.LowerBound.exists_primitive_of_stops
+Z2BMS.Logic.compile_prefix
+TR0.Inline.read_step
+TR0.Inline.depth_step
+TR0.Inline.read_full
+TR0.Inline.read_part
+TR0.Inline.read_negBit
+TR0.Upper.Universe.closed_generic
+TR0.Upper.Universe.model_extensionality
+TR0.Upper.Universe.comparison_generic
+TR0.Upper.Universe.sentence_generic
+TR0.Upper.Pool.fresh
+TR0.Upper.Pool.nand_generic
+TR0.Upper.Pool.negNum_generic
+TR0.Upper.Pool.negBlock_generic
+TR0.Upper.Pool.truth_generic
+TR0.Upper.base_generic
+TR0.Upper.refute_generic
+TR0.Upper.upper_of_models
+TR0.LowerBound.depthConsistent_generated
+TR0.LowerBound.simulate
+TR0.LowerBound.render_cut_child
 """.split()
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
